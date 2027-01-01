@@ -1,0 +1,139 @@
+{
+  "name": "Email",
+  "nodes": [
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        496,
+        48
+      ],
+      "id": "df8fc527-bb2b-440c-9cd9-e2afab5e6e40",
+      "name": "When clicking ‘Execute workflow’"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "49d5549a-6d71-468b-aab7-0f589bb8d8d2",
+              "name": "cc",
+              "value": "ncsanthosh7@gmail.com,santhoshskbe@gmail.com,sadeshcse.velalar@gmail.com",
+              "type": "string"
+            },
+            {
+              "id": "dc1e0495-c5e1-4d04-bf42-f1150555f0ae",
+              "name": "subject",
+              "value": " Submission - n8n Email Workflow",
+              "type": "string"
+            },
+            {
+              "id": "b90b8623-c138-4199-ab73-c26a2627188d",
+              "name": "blog",
+              "value": " https://sujith-mg.github.io/AI-Learning-Journey-VAC-blog/",
+              "type": "string"
+            },
+            {
+              "id": "dadded00-159d-4980-8438-58be29d5640f",
+              "name": "portfolio",
+              "value": "https://sujith-mg.github.io/portfolio/",
+              "type": "string"
+            },
+            {
+              "id": "38918a1a-c2ad-4252-828a-827dd1ff178b",
+              "name": "github",
+              "value": "https://github.com/sujithmg",
+              "type": "string"
+            },
+            {
+              "id": "51a4871a-75df-4dc7-87c5-fb9c3396b092",
+              "name": "emailBody",
+              "value": "=\n={{ `\n<p>Dear Sir,</p>\n\n<p>I am sharing my Day 3 assignments and work completed during the sessions.</p>\n\n<p><b>My Submissions:</b></p>\n\n<ol>\n  <li>\n    Meme:\n    <a href=\"https://drive.google.com/file/d/1_OlWLyV8FKtQtijawLqrTmljjAf_inh4/view?usp=sharing\">\n      View Meme\n    </a>\n  </li>\n\n  <li>\n    n8n Workflow:\n    <a href=\"https://github.com/sujith-mg/VCET-24-12-2026-Assignments\">\n      GitHub Repository\n    </a>\n  </li>\n\n  <li>\n    Blog:\n    <a href=\"https://sujith-mg.github.io/AI-Learning-Journey-VAC-blog/\">\n      View Blog\n    </a>\n  </li>\n\n  <li>\n    Portfolio:\n    <a href=\"https://sujith-mg.github.io/portfolio/\">\n      View Portfolio\n    </a>\n  </li>\n</ol>\n\n<p>Thank you for your guidance.</p>\n\n<p>\nRegards,<br>\n<b>Sujith M</b><br>\nB.Tech - Artificial Intelligence and Data Science\n</p>\n` }}\n",
+              "type": "string"
+            },
+            {
+              "id": "7682c09c-6ca5-49d3-aff8-16934a3f659e",
+              "name": "to",
+              "value": "info@igradlabs.com",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        720,
+        48
+      ],
+      "id": "9a1419cb-3e93-49dd-9b6c-61f7d89e6068",
+      "name": "Edit Fields"
+    },
+    {
+      "parameters": {
+        "sendTo": "={{ $json.to }}",
+        "subject": "={{ $json.subject }}",
+        "message": "={{ $json.emailBody }}",
+        "options": {
+          "ccList": "=\t{{ $json.cc }}"
+        }
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.3,
+      "position": [
+        944,
+        48
+      ],
+      "id": "39840b23-38d5-4a60-9037-b9dd9b5d5ab1",
+      "name": "Send a message",
+      "webhookId": "db8de11b-255c-486d-a7ed-a0b566fab7fc",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "Hj93UyL5ovpkOZFa",
+          "name": "Gmail account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "When clicking ‘Execute workflow’": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields": {
+      "main": [
+        [
+          {
+            "node": "Send a message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "availableInMCP": true
+  },
+  "versionId": "60271cc9-5c04-4f2e-bcc7-425047e2930a",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "b4051dddd15c0d058b35e1bad782b273fd45e8bb6efcba94f2bc77c8f83f902a"
+  },
+  "nodeGroups": [],
+  "id": "I6omEm8ptWjmUmsQ",
+  "tags": []
+}
